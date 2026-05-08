@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<title>2학년 3반 출결현황</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #e8e8e8;
+    font-family: 'Pretendard', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    user-select: none;
+  }
+  .slide {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+  }
+  .slide.active {
+    display: flex;
+  }
+  .form-page {
+    background: #fff;
+    padding: 60px 50px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    width: 800px;
+  }
+  table.form {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 15px;
+    color: #1a6bb5;
+  }
+  table.form td {
+    border: 1.5px solid #1a6bb5;
+    padding: 6px 8px;
+    vertical-align: middle;
+    line-height: 1.7;
+  }
+  col.c1 { width: 7%; }
+  col.c2 { width: 83%; }
+  col.c3 { width: 10%; }
+
+  /* 헤더 */
+  .hdr {
+    text-align: center;
+    font-size: 19px;
+    padding: 14px 12px !important;
+    color: #1a6bb5;
+  }
+  .hdr-active {
+    color: #000;
+    font-weight: 700;
+  }
+
+  /* 데이터 값: 검정 볼드 */
+  .val {
+    color: #000;
+    font-weight: 700;
+  }
+
+  /* 동그라미: 검정 볼드 + 원 표시 */
+  .circle {
+    color: #000;
+    font-weight: 700;
+    border: 2px solid #000;
+    border-radius: 50%;
+    padding: 0 3px;
+    display: inline-block;
+    line-height: 1.3;
+  }
+
+  .info-cell {
+    padding: 14px 20px !important;
+    line-height: 2.2;
+    font-size: 19px;
+  }
+  .info-cell .line1 {
+    text-align: center;
+    letter-spacing: 2px;
+  }
+  .info-cell .line2 {
+    text-align: center;
+    letter-spacing: 1px;
+  }
+  .right-label {
+    text-align: center;
+    font-size: 15px;
+    vertical-align: middle;
+    color: #1a6bb5;
+  }
+  .guardian-left {
+    text-align: center;
+    font-size: 15px;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    padding: 8px 4px !important;
+    vertical-align: middle;
+    color: #1a6bb5;
+  }
+  .guardian-content {
+    padding: 14px 20px !important;
+    line-height: 2.2;
+    font-size: 19px;
+    vertical-align: top;
+    color: #1a6bb5;
+  }
+  .school-cell {
+    text-align: center;
+    font-size: 15px;
+    padding: 16px 8px !important;
+    vertical-align: middle;
+    color: #1a6bb5;
+  }
+
+  .page-info {
+    margin-top: 16px;
+    color: #666;
+    font-size: 15px;
+    font-family: 'Malgun Gothic', sans-serif;
+    text-align: center;
+  }
+  .nav-hint {
+    margin-top: 6px;
+    color: #aaa;
+    font-size: 12px;
+    font-family: 'Malgun Gothic', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<div class="slide" id="slide-0">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;<span class="circle hdr-active">조퇴</span>&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">1</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">권규리</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">권규리</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">2</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">2</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">3</span> 교시 ~ <span class="val">종례</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">2</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">11</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">복통</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-1">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">1</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">권규리</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">권규리</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">20</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">20</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">20</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">생리통</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-2">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">2</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김나림</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김나림</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">1</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">3</span>.&nbsp;&nbsp;(<span class="val">3</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">1</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">B형 독감</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-3">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;<span class="circle hdr-active">지각</span>&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김민경</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김민경</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">3</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">3</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">조회</span> 교시 ~ <span class="val">2</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">3</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">감기</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-4">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;<span class="circle hdr-active">조퇴</span>&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김민경</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김민경</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">23</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">23</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">3</span> 교시 ~ <span class="val">종례</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">23</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">11</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">감기</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-5">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;<span class="circle hdr-active">지각</span>&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">5</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김성태</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김성태</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">8</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">8</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">조회</span> 교시 ~ <span class="val">2</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">8</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">외이도염</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-6">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;<span class="circle hdr-active">조퇴</span>&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">5</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김성태</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김성태</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">20</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">20</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">2</span> 교시 ~ <span class="val">종례</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">20</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">10</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">귀 통증</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-7">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;<span class="circle hdr-active">지각</span>&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">5</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김성태</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김성태</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">24</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">24</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">조회</span> 교시 ~ <span class="val">2</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">24</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">귀 통증</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-8">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;<span class="circle hdr-active">조퇴</span>&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">6</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김윤하</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김윤하</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">2</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">2</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">3</span> 교시 ~ <span class="val">종례</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">2</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">11</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">복통</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-9">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">6</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김윤하</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김윤하</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">6</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">7</span>.&nbsp;&nbsp;(<span class="val">2</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">6</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">감기</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-10">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">6</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김윤하</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김윤하</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">13</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">13</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">13</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">생리통</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-11">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;<span class="circle hdr-active">결과</span>)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">6</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김윤하</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김윤하</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">15</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">15</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">2</span> 교시 ~ <span class="val">2</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">15</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">11</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">복통</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-12">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;<span class="circle hdr-active">조퇴</span>&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">6</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김윤하</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김윤하</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">16</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">16</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">3</span> 교시 ~ <span class="val">종례</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">16</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">11</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">감기</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-13">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">6</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김윤하</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김윤하</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">21</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">21</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">21</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">복통</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-14">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">6</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김윤하</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김윤하</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">23</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">23</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">23</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">감기</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-15">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;<span class="circle hdr-active">조퇴</span>&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">7</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">김태혁</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">김태혁</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">14</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">14</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">4</span> 교시 ~ <span class="val">종례</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">14</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">12</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">허리통증</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-16">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;<span class="circle hdr-active">조퇴</span>&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">8</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">류서영</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">류서영</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">3</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">3</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">2</span> 교시 ~ <span class="val">종례</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">3</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">10</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">독감 검사(음성)</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-17">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;<span class="circle hdr-active">결과</span>)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">9</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">백시은</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">백시은</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">8</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">8</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">1</span> 교시 ~ <span class="val">1</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">8</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">10</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">복통</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-18">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;<span class="circle hdr-active">지각</span>&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">10</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">소예준</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">소예준</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">1</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">1</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">조회</span> 교시 ~ <span class="val">3</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">1</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">B형 독감</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-19">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;<span class="circle hdr-active">조퇴</span>&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">10</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">소예준</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">소예준</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">2</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">9</span>.&nbsp;&nbsp;(<span class="val">4</span>일)&nbsp;&nbsp;(<span class="val">5</span> 교시 ~ <span class="val">종례</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">2</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">14</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">탁구부 훈련</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-20">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;<span class="circle hdr-active">지각</span>&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">10</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">소예준</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">소예준</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">10</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">10</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">조회</span> 교시 ~ <span class="val">6</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">10</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">어깨통증</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-21">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;<span class="circle hdr-active">조퇴</span>&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">10</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">소예준</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">소예준</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">13</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">14</span>.&nbsp;&nbsp;(<span class="val">2</span>일)&nbsp;&nbsp;(<span class="val">5</span> 교시 ~ <span class="val">종례</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">13</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">14</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">탁구부 훈련</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-22">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">10</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">소예준</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">소예준</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">16</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">16</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">16</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">탁구부 훈련</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-23">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">10</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">소예준</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">소예준</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">17</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">21</span>.&nbsp;&nbsp;(<span class="val">3</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">17</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">대회 참가</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-24">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;<span class="circle hdr-active">지각</span>&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">10</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">소예준</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">소예준</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">22</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">22</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">조회</span> 교시 ~ <span class="val">3</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">22</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">어깨 통증</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-25">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;<span class="circle hdr-active">조퇴</span>&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">10</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">소예준</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">소예준</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">23</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">24</span>.&nbsp;&nbsp;(<span class="val">2</span>일)&nbsp;&nbsp;(<span class="val">5</span> 교시 ~ <span class="val">종례</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">23</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">14</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">탁구부 훈련</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-26">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;<span class="circle hdr-active">조퇴</span>&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">11</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">안유빈</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">안유빈</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">2</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">2</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">4</span> 교시 ~ <span class="val">종례</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">2</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">12</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">감기</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-27">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">11</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">안유빈</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">안유빈</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">3</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">3</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">3</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">두통</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-28">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">11</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">안유빈</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">안유빈</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">6</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">6</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">6</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">감기</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-29">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;<span class="circle hdr-active">지각</span>&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">11</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">안유빈</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">안유빈</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">14</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">14</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">조회</span> 교시 ~ <span class="val">4</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">14</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">감기</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-30">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">11</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">안유빈</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">안유빈</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">20</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">20</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">20</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">생리통</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-31">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;<span class="circle hdr-active">지각</span>&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">11</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">안유빈</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">안유빈</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">24</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">27</span>.&nbsp;&nbsp;(<span class="val">2</span>일)&nbsp;&nbsp;(<span class="val">조회</span> 교시 ~ <span class="val">4</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">24</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">감기</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-32">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;<span class="circle hdr-active">조퇴</span>&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">12</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">염정연</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">염정연</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">2</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">2</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">4</span> 교시 ~ <span class="val">종례</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">2</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">12</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">독감검사(음성)</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-33">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;<span class="circle hdr-active">지각</span>&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">13</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">원유찬</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">원유찬</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">23</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">23</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">조회</span> 교시 ~ <span class="val">7</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">23</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">갈비뼈 통증</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-34">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">17</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">장재영</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">장재영</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">1</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">3</span>.&nbsp;&nbsp;(<span class="val">3</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">1</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">B형 독감</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-35">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (<span class="circle hdr-active">인정</span>&nbsp;&nbsp;질병&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">21</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">최연서</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">최연서</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">15</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">15</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">15</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">생리통</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-36">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(결석&nbsp;&nbsp;지각&nbsp;&nbsp;<span class="circle hdr-active">조퇴</span>&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">22</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">황지민</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">황지민</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">2</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">2</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(<span class="val">3</span> 교시 ~ <span class="val">종례</span> 교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">2</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">11</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">00</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">허리통증</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+<div class="slide" id="slide-37">
+  <div class="form-page">
+    <table class="form">
+      <colgroup>
+        <col class="c1"><col class="c2"><col class="c3">
+      </colgroup>
+      <tr>
+        <td class="hdr" colspan="3">결석계 (인정&nbsp;&nbsp;<span class="circle hdr-active">질병</span>&nbsp;&nbsp;기타)&nbsp;&nbsp;(<span class="circle hdr-active">결석</span>&nbsp;&nbsp;지각&nbsp;&nbsp;조퇴&nbsp;&nbsp;결과)</td>
+      </tr>
+      <tr>
+        <td class="info-cell" colspan="2" rowspan="2">
+          <div class="line1"><span class="val">2</span>학년&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">3</span>반&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="val">22</span>번&nbsp;&nbsp;&nbsp;성명: <span class="val">황지민</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<span class="val">황지민</span>)</div>
+          <div class="line2">20<span class="val">26</span>. <span class="val">4</span>. <span class="val">24</span>.~20<span class="val">26</span>. <span class="val">4</span>. <span class="val">24</span>.&nbsp;&nbsp;(<span class="val">1</span>일)&nbsp;&nbsp;(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시 ~ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;교시)</div>
+        </td>
+        <td class="right-label">담임</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:50px;"><span class="val">김대은</span></td>
+      </tr>
+      <tr>
+        <td class="guardian-left" rowspan="3">보호자확인</td>
+        <td class="guardian-content" rowspan="3">
+          <div>일시: 20<span class="val">26</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;년&nbsp;&nbsp;<span class="val">4</span>&nbsp;&nbsp;월&nbsp;&nbsp;<span class="val">24</span>&nbsp;&nbsp;일&nbsp;&nbsp;&nbsp;(<span class="val">8</span>&nbsp;&nbsp;&nbsp;시&nbsp;&nbsp;<span class="val">30</span>&nbsp;&nbsp;&nbsp;분)</div>
+          <div>관계: 부&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">모</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>방법: <span class="circle">전화</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="circle">문자</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;기타 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>
+          <div>내용: <span class="val">감기</span></div>
+        </td>
+        <td class="right-label">계</td>
+      </tr>
+      <tr>
+        <td class="right-label" style="height:60px;"></td>
+      </tr>
+      <tr>
+        <td class="right-label">부장</td>
+      </tr>
+      <tr>
+        <td class="school-cell" colspan="2" style="height:70px;">중원고등학교장 귀하</td>
+        <td class="right-label"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="page-info" id="pageInfo"></div>
+<div class="nav-hint">Space / → 다음 &nbsp;&nbsp; ← / Backspace 이전</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const pageInfo = document.getElementById('pageInfo');
+let current = 0;
+
+function show(idx) {
+  slides.forEach(s => s.classList.remove('active'));
+  slides[idx].classList.add('active');
+  pageInfo.textContent = (idx + 1) + ' / ' + slides.length;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter') {
+    e.preventDefault();
+    if (current < slides.length - 1) { current++; show(current); }
+  } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+    e.preventDefault();
+    if (current > 0) { current--; show(current); }
+  }
+});
+
+show(0);
+</script>
+</body>
+</html>
